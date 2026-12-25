@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "browser-publish"
+version = "0.1.0"
+description = "Queue social drafts, bind approval to a hash of the exact post, and publish through the owner's own logged-in browser"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ravi Shanker Chaturvedi" }]
+keywords = [
+  "browser-publish",
+  "social-media-publishing",
+  "approval-gate",
+  "content-queue",
+  "dry-run",
+  "human-in-the-loop",
+  "browser-automation",
+  "linkedin",
+  "facebook",
+  "instagram",
+  "youtube",
+  "receipt-ledger",
+  "audit-trail",
+  "ai-agents",
+  "hermes-skill",
+  "python",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Communications",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Ravishankerchaturvedi/browser-publish"
+Issues = "https://github.com/Ravishankerchaturvedi/browser-publish/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+browser-publish = "browser_publish.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["browser_publish*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

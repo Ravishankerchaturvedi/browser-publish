@@ -1,0 +1,12 @@
+{
+  "id": "instagram-release",
+  "platform": "instagram",
+  "account": "release-channel",
+  "text": "Mozilla's public mission explains why an open, healthy web needs projects that answer to people rather than to a single owner. Read the mission page and pick one thing to support this month.",
+  "media": [
+    "media/instagram-release.png"
+  ],
+  "alt_text": "A blue-green square card with a simple open-web node pattern.",
+  "ai_disclosure": false,
+  "source": "public mission page, https://www.mozillafoundation.org/en/"
+}

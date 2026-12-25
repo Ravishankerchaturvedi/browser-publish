@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>browser-publish — approval-gated posting through your own browser</title>
+<style>
+  :root { color-scheme: light dark; --ink: #17202a; --muted: #5b6773; --line: #d9e0e6; --bg: #f7f9fb; --card: #ffffff; --accent: #1c5d99; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8eef3; --muted: #9aa8b4; --line: #2b3742; --bg: #10161c; --card: #161f27; --accent: #6cb6ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 32px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 20px 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  pre { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 0.9rem; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  ul { padding-left: 1.2rem; }
+  a { color: var(--accent); }
+  .foot { color: var(--muted); font-size: 0.92rem; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>browser-publish</h1>
+  <p class="lede">Queue a social draft, bind approval to a hash of the exact text, account and media, and publish through the owner's own logged-in browser.</p>
+
+  <section>
+    <h2>Quickstart</h2>
+    <pre><code>pip install git+https://github.com/Ravishankerchaturvedi/browser-publish
+browser-publish --home .bp-demo plan examples/linkedin-open-source.json --json
+browser-publish --home .bp-demo queue examples/linkedin-open-source.json
+browser-publish --home .bp-demo publish linkedin-open-source d89749fd --dry-run --json</code></pre>
+    <p>Real dry-run output, run on 2026-12-25. Publishing is dry-run by default; nothing was posted.</p>
+    <pre><code>{
+  "status": "dry_run",
+  "mode": "dry-run",
+  "posted": false,
+  "draft": "linkedin-open-source",
+  "platform": "linkedin",
+  "account": "main",
+  "approval_code": "d89749fd",
+  "media": [],
+  "text_chars": 262,
+  "would_post": true
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>Hermes Agent</h2>
+    <pre><code>hermes skills install https://raw.githubusercontent.com/Ravishankerchaturvedi/browser-publish/main/skills/browser-publish/SKILL.md</code></pre>
+  </section>
+
+  <section>
+    <h2>What it will not do</h2>
+    <ul>
+      <li>It never stores a password, cookie or API token in the repository. Live posting goes through a local browser bridge that uses the owner's own logged-in session.</li>
+      <li>It refuses drafts that contain credential or session fields.</li>
+      <li>It refuses a wrong approval code, a duplicate, an unresolved attempt, missing media and platform rule violations.</li>
+      <li>It does not retry an <code>UNKNOWN</code> attempt until a person checks the account, and it does not bypass platform limits.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Exit codes</h2>
+    <ul>
+      <li><code>0</code> — a draft was planned or queued, or a live post was confirmed with a receipt.</li>
+      <li><code>1</code> — a guard refused the action; nothing was posted.</li>
+      <li><code>2</code> — the browser bridge was unreachable or did not confirm the post.</li>
+      <li><code>64</code> — bad input: a missing or invalid draft file, or bad arguments.</li>
+    </ul>
+  </section>
+
+  <p class="foot">MIT licensed code and CC BY 4.0 documentation. Read the code, tests and limits in <a href="https://github.com/Ravishankerchaturvedi/browser-publish">the repository</a>.</p>
+</main>
+</body>
+</html>
